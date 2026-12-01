@@ -573,7 +573,8 @@ class MFLib(Core):
                 print(msg)
                 self.mflib_logger.debug(msg)
 
-                all_data["prometheues"] = prom_data
+                all_data["prometheues"] = prom_data # deprected typo
+                all_data["prometheus"] = prom_data
 
                 # Install the default grafana dashboards.
                 msg = f"   Setting up grafana_manager & dashboards..."
