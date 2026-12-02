@@ -2020,6 +2020,8 @@ class MFPortal(MFLib):
             '    run("Create route_flow service", f"sudo -u mfuser python3 {SERVICES_BASE_DIR}/route_flow/create.py")',
             '    run("Create meas_node_server service", f"sudo -u mfuser python3 {SERVICES_BASE_DIR}/meas_node_server/create.py")',
             '    run("Create mflib_mcp service", f"sudo -u mfuser python3 {SERVICES_BASE_DIR}/mflib_mcp/create.py")',
+            "    # Landing page + service controls, served by Prometheus' nginx at /mf/",
+            '    run("Create web_ui service", f"sudo -u mfuser python3 {SERVICES_BASE_DIR}/web_ui/create.py")',
             '    print("[mflib] self-start complete")',
             "",
             "",

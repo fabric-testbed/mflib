@@ -600,6 +600,21 @@ class MFLib(Core):
                     print(msg)
                     self.mflib_logger.exception(msg)
 
+                # Web page served by Prometheus' nginx at /mf/ (see web_ui_url).
+                # Not fatal either: everything it does is also available here.
+                msg = f"   Setting up web_ui..."
+                print(msg)
+                self.mflib_logger.info(msg)
+                web_ui_data = self.create("web_ui")
+                if not web_ui_data.get("success"):
+                    # {} when the cloned MeasurementFramework predates web_ui.
+                    print(f"   web_ui not set up: {web_ui_data or 'this MeasurementFramework version has no web_ui service'}")
+                self.mflib_logger.debug(web_ui_data)
+                all_data["web_ui"] = web_ui_data
+                msg = f"   Setting up web_ui done."
+                print(msg)
+                self.mflib_logger.info(msg)
+
             elif service == "route_flow":
                 # route_flow needs the experiment topology, which only the client
                 # (with the slice object) can collect; pass it as the service data.

@@ -278,6 +278,19 @@ class Core:
         )
 
     @property
+    def web_ui_url(self):
+        """
+        URL of the MeasurementFramework web page (service controls, Prometheus
+        settings, iperf3 tests) through the Grafana tunnel. nginx serves it on
+        the same port as Grafana, so run the grafana_tunnel command first.
+        Log in with a Grafana account.
+
+        Returns:
+            String: e.g. https://localhost:10010/mf/
+        """
+        return f"https://localhost:{self.grafana_tunnel_local_port}/mf/"
+
+    @property
     def kibana_tunnel(self):
         """
         Returns the command for createing an SSH tunnel for accesing Kibana.
@@ -415,12 +428,14 @@ class Core:
         self.core_logger.debug(f"Data is {data}.")
         return self._run_on_meas_node(service, "info", data)
 
-    def start(self, services=[]):
+    def start(self, services=[], data=None):
         """
         Restarts a stopped service using existing configs on meas node.
 
         Args:
             services (List of Strings): The name of the services to be restarted.
+            data (JSON Serializable Object, optional): Passed to each service's start command, e.g.
+                start(["iperf"], data={"client": "Node1", "server": "Node2"}). Most services take none.
         Returns:
             List: List of start result dictionaries.
         """
@@ -430,17 +445,19 @@ class Core:
             ret_val.append(
                 {
                     "service": service,
-                    "results": self._run_on_meas_node(service, "start"),
+                    "results": self._run_on_meas_node(service, "start", data=data),
                 }
             )
         return ret_val
 
-    def stop(self, services=[]):
+    def stop(self, services=[], data=None):
         """
         Stops a service, does not remove the service, just stops it from using resources.
 
         Args:
             services (List of Strings): The names of the services to be stopped.
+            data (JSON Serializable Object, optional): Passed to each service's stop command, e.g.
+                stop(["iperf"], data={"run_id": "..."}). Most services take none.
         Returns:
             List: List of stop result dictionaries.
         """
@@ -448,7 +465,7 @@ class Core:
         for service in services:
             self.core_logger.info(f"Run stop for {service}")
             ret_val.append(
-                {"service": service, "results": self._run_on_meas_node(service, "stop")}
+                {"service": service, "results": self._run_on_meas_node(service, "stop", data=data)}
             )
         return ret_val
 

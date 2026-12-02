@@ -48,6 +48,24 @@ cd mflib
 pip install --user .
 ```
 
+## MF Web Page
+
+`instrumentize()` also sets up a web page on the meas node, served on the
+same port as Grafana at `/mf/`. From it you can start and stop services,
+change Prometheus settings, run iperf3 tests between experiment nodes, and
+open the dashboards. Log in with a Grafana account; changes need a Grafana
+server admin.
+
+```python
+mf.grafana_tunnel_local_port = 10010
+print(mf.grafana_tunnel)   # run this ssh command on your own machine
+print(mf.web_ui_url)       # https://localhost:10010/mf/
+```
+
+The same actions work from Python, for example
+`mf.start(["iperf"], data={"client": "Node1", "server": "Node2"})` and
+`mf.info("iperf", data={"refresh": True})`.
+
 ## Running Without a FABlib Slice
 
 Node mode manages MF services on a meas node that is already set up.
